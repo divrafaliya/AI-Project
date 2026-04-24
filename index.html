@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Waste Sorting Assistant</title>
+    <style>
+        /* === Custom Enterprise Color Theme === */
+        :root {
+            --bg-black: #000000;
+            --card-charcoal: #121212;
+            --text-white: #ffffff;
+            --accent-orange: #ff7c2b;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--accent-orange);
+            margin-top: 0;
+        }
+
+        h1 { font-size: 2.8rem; text-align: center; margin-bottom: 10px; }
+        .hero-subtitle { text-align: center; font-size: 1.2rem; margin-bottom: 40px; color: var(--text-white); }
+
+        /* Card System for Content */
+        .card {
+            background-color: var(--card-charcoal);
+            border: 1px solid var(--text-white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        /* UI Tool Section */
+        .tool-section {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 2px solid var(--accent-orange);
+            border-bottom: 2px solid var(--accent-orange);
+            margin-bottom: 40px;
+            background-color: #0a0a0a;
+        }
+
+        .start-btn {
+            background-color: var(--accent-orange);
+            color: var(--text-white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 124, 43, 0.4);
+        }
+
+        #webcam-container {
+            background-color: var(--card-charcoal);
+            border: 2px solid var(--accent-orange);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            height: 300px;
+        }
+
+        #label-container {
+            background-color: var(--card-charcoal);
+            border: 1px solid var(--text-white);
+            border-radius: 12px;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .label-item {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            color: var(--text-white);
+        }
+
+        .highlight-prediction {
+            color: var(--accent-orange) !important;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        /* Lists */
+        ul.team-list, ul.roadmap-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        ul.team-list li {
+            background-color: var(--card-charcoal);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-orange);
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>♻️ AI Waste Sorting Assistant</h1>
+        <p class="hero-subtitle">A single contaminated item can ruin an entire batch of recycling.</p>
+
+        <div class="tool-section">
+            <h2>Live Classification Demo</h2>
+            <p>Position your waste item in front of the camera to classify it in real-time.</p>
+            <button class="start-btn" type="button" onclick="init()">Start AI Scanner</button>
+            <div id="webcam-container">
+                </div>
+            <div id="label-container">
+                </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>The Contamination Crisis</h2>
+                <h3 style="color: var(--text-white); font-size: 1.1rem;">Consumer Confusion</h3>
+                <p>Consumers are consistently confused by complex recycling rules. Varying guidelines across regions and constantly changing material standards make proper sorting nearly impossible for the average person.</p>
+                <h3 style="color: var(--text-white); font-size: 1.1rem; margin-top: 20px;">Facility Impact</h3>
+                <p>Improper sorting at the source leads to massive contamination rates at recycling facilities. Manual sorting is slow, expensive, and hazardous for workers.</p>
+            </div>
+            <div class="card">
+                <h2>Our Solution</h2>
+                <h3 style="color: var(--text-white); font-size: 1.1rem;">Real-Time Classification</h3>
+                <p>An AI-driven web application that classifies waste items instantly. Using advanced machine learning, our system provides immediate feedback on proper waste sorting.</p>
+                <h3 style="color: var(--text-white); font-size: 1.1rem; margin-top: 20px;">Accessible Technology</h3>
+                <p>Works using any device's camera, encouraging proper recycling habits at the source. No app downloads required—just point and classify.</p>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h2>The Technology Stack</h2>
+            <p><strong>AI & Backend:</strong> Google Teachable Machine powers our standard image classification model. TensorFlow.js enables local browser execution, ensuring all processing happens client-side for maximum privacy and instant response times.</p>
+            <p><strong>Frontend & Deployment:</strong> Built with HTML5, CSS3, and JavaScript for a responsive, cross-platform interface. Deployed on Vercel for reliable, globally accessible hosting.</p>
+        </div>
+
+        <h2>Market Application</h2>
+        <div class="grid-3 mb-4">
+            <div class="card">
+                <h3>Smart Campuses</h3>
+                <p>Integrating AI waste classification directly into university waste bins, helping students and staff sort correctly and building sustainable campus culture.</p>
+            </div>
+            <div class="card">
+                <h3>Corporate Offices</h3>
+                <p>Enhancing ESG compliance for businesses by providing accurate waste sorting data and reducing contamination rates in corporate recycling programs.</p>
+            </div>
+            <div class="card">
+                <h3>The Edge</h3>
+                <p>Seamless processing with zero downloads. Responsive design ensures adaptive layouts automatically adjust to any screen size.</p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Project Evolution</h2>
+                <ul class="roadmap-list">
+                    <li><strong style="color: var(--accent-orange);">Q3:</strong> Expand dataset to include E-Waste and hazardous materials classification.</li>
+                    <li style="margin-top: 10px;"><strong style="color: var(--accent-orange);">Q4:</strong> Integrate IoT hardware to automatically open physical bin lids based on AI classification.</li>
+                    <li style="margin-top: 10px;"><strong style="color: var(--accent-orange);">Future:</strong> Gamification dashboard for users to track their recycling impact, including achievement badges and CO2 saved metrics.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>The Development Team</h2>
+                <ul class="team-list">
+                    <li>RAFALIYA DIV</li>
+                    <li>NAGAR ISHWAR HARSHAD</li>
+                    <li>HIRAPARA ARYAN MUKESHBHAI</li>
+                    <li>SHAH NAIVAM VIRAGBHAI</li>
+                    <li>SHAH SMIT NISHANTKUMAR</li>
+                </ul>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 40px; font-size: 0.9rem; color: #888;">Applied AI Mini-Project Submission | 2026</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script type="text/javascript">
+        // Your specific Teachable Machine Model URL
+        const URL = "https://teachablemachine.withgoogle.com/models/nqN1A0s49/";
+        let model, webcam, labelContainer, maxPredictions;
+
+        async function init() {
+            const modelURL = URL + "model.json";
+            const metadataURL = URL + "metadata.json";
+            
+            model = await tmImage.load(modelURL, metadataURL);
+            maxPredictions = model.getTotalClasses();
+
+            const flip = true; 
+            webcam = new tmImage.Webcam(300, 300, flip); 
+            await webcam.setup(); 
+            await webcam.play();
+            window.requestAnimationFrame(loop);
+
+            const webcamContainer = document.getElementById("webcam-container");
+            webcamContainer.innerHTML = ""; 
+            webcamContainer.appendChild(webcam.canvas);
+            
+            labelContainer = document.getElementById("label-container");
+            labelContainer.innerHTML = ""; 
+            for (let i = 0; i < maxPredictions; i++) {
+                let div = document.createElement("div");
+                div.className = "label-item";
+                labelContainer.appendChild(div);
+            }
+        }
+
+        async function loop() {
+            webcam.update(); 
+            await predict();
+            window.requestAnimationFrame(loop);
+        }
+
+        async function predict() {
+            const prediction = await model.predict(webcam.canvas);
+            for (let i = 0; i < maxPredictions; i++) {
+                const classPrediction = prediction[i].className + ": " + Math.round(prediction[i].probability * 100) + "%";
+                labelContainer.childNodes[i].innerHTML = classPrediction;
+                
+                // Highlights text in Orange if model is highly confident
+                if (prediction[i].probability > 0.8) {
+                    labelContainer.childNodes[i].classList.add("highlight-prediction");
+                } else {
+                    labelContainer.childNodes[i].classList.remove("highlight-prediction");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
